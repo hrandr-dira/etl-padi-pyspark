@@ -180,11 +180,15 @@ def buat_gold(spark):
         StructField("produksi_ton", DoubleType())])
     padi = spark.read.csv(str(PADI_CSV), header=True, schema=skema_padi)
 
-    # Hanya stasiun-tahun dengan data hujan minimal 180 hari
+    # Syarat minimal 180 hari diterapkan terpisah per variabel agar data suhu tidak ikut terbuang
     stasiun_tahun = (harian.groupBy("ID", "YEAR").agg(
-        F.count("PRCP").alias("hari_hujan_tercatat"), F.avg("PRCP").alias("hujan_harian"),
-        F.avg("TAVG").alias("suhu_rata"), F.avg("TMAX").alias("suhu_maks"),
-        F.avg("TMIN").alias("suhu_min")).filter("hari_hujan_tercatat >= 180"))
+        F.count("PRCP").alias("hari_hujan_tercatat"),
+        F.count("TAVG").alias("hari_suhu_tercatat"),
+        F.when(F.count("PRCP") >= 180, F.avg("PRCP")).alias("hujan_harian"),
+        F.when(F.count("TAVG") >= 180, F.avg("TAVG")).alias("suhu_rata"),
+        F.when(F.count("TMAX") >= 180, F.avg("TMAX")).alias("suhu_maks"),
+        F.when(F.count("TMIN") >= 180, F.avg("TMIN")).alias("suhu_min"))
+        .filter("hujan_harian IS NOT NULL OR suhu_rata IS NOT NULL OR suhu_maks IS NOT NULL OR suhu_min IS NOT NULL"))
     cuaca = (stasiun_tahun
              .join(F.broadcast(mapping), stasiun_tahun.ID == mapping.station_id)
              .groupBy("provinsi", F.col("YEAR").alias("tahun"))
@@ -243,9 +247,10 @@ def main():
     buat_silver(spark)
     gold = buat_gold(spark)
     total = gold.count()
-    kosong = gold.filter("hujan_harian IS NULL").count()
-    print(f"Baris Gold: {total}, tanpa data cuaca: {kosong} (dibiarkan kosong)")
-    (HASIL / "gold_ringkasan.json").write_text(json.dumps({"baris_gold": total, "tanpa_cuaca": kosong}))
+    kosong_hujan = gold.filter("hujan_harian IS NULL").count()
+    kosong_suhu = gold.filter("suhu_rata IS NULL").count()
+    print(f"Baris Gold: {total}, tanpa hujan (>=180 hr): {kosong_hujan}, tanpa suhu (>=180 hr): {kosong_suhu}")
+    (HASIL / "gold_ringkasan.json").write_text(json.dumps({"baris_gold": total, "tanpa_cuaca": kosong_suhu, "tanpa_hujan": kosong_hujan, "tanpa_suhu": kosong_suhu}))
     analisis(spark, gold)
     gold.explain()
     spark.stop()

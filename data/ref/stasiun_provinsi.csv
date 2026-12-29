@@ -1,0 +1,105 @@
+station_id,provinsi,nama_stasiun,lat,lon,metode
+ID000096073,Sumatera Utara,SIBOLGA/PINANGSORI,1.55,98.883,di_dalam_batas
+ID000096145,Kepulauan Riau,TAREMPA,3.2,106.25,di_dalam_batas
+ID000096163,Sumatera Barat,PADANG/TABING,-0.883,100.35,di_dalam_batas
+ID000096745,DKI Jakarta,JAKARTA/OBSERVATORY,-6.183,106.833,di_dalam_batas
+ID000096805,Jawa Tengah,CILACAP,-7.733,109.017,di_dalam_batas
+ID000096925,Jawa Timur,SANGKAPURA (BAWEAN,-5.85,112.633,terdekat
+ID000097014,Sulawesi Utara,MENADO/ SAM RATULAN,1.533,124.917,di_dalam_batas
+ID000097146,Sulawesi Tenggara,KENDARI/WOLTER MONG,-4.1,122.433,di_dalam_batas
+ID000097340,Nusa Tenggara Timur,WAINGAPU/MAU HAU,-9.667,120.333,di_dalam_batas
+ID000097372,Nusa Tenggara Timur,KUPANG/ELTARI,-10.167,123.667,di_dalam_batas
+ID000097502,Papua Barat,SORONG/JEFMAN,-0.933,131.117,terdekat
+ID000097560,Papua,BIAK/FRANS KAISIEPO,-1.183,136.117,di_dalam_batas
+ID000097686,Papua,WAMENA,-4.067,138.95,di_dalam_batas
+ID000097690,Papua,JAYAPURA/SENTANI,-2.567,140.483,di_dalam_batas
+ID000097724,Maluku,AMBON/PATTIMURA,-3.7,128.083,di_dalam_batas
+ID000097900,Maluku,SAUMLAKI/OLILIT,-7.983,131.3,di_dalam_batas
+ID000097980,Papua,MERAUKE/MOPAH,-8.467,140.383,di_dalam_batas
+IDM00096001,Aceh,MAIMUN SALEH,5.874,95.34,di_dalam_batas
+IDM00096009,Aceh,MALIKUS SALEH,5.227,96.95,di_dalam_batas
+IDM00096011,Aceh,SULTAN ISKANDARMUDA,5.524,95.42,di_dalam_batas
+IDM00096015,Aceh,MEULABOH/CUT NYAK,4.25,96.117,di_dalam_batas
+IDM00096033,Sumatera Utara,MEDAN/BELAWAN,3.8,98.7,di_dalam_batas
+IDM00096035,Sumatera Utara,POLONIA,3.558,98.672,di_dalam_batas
+IDM00096075,Sumatera Utara,BINAKA,1.166,97.705,di_dalam_batas
+IDM00096087,Kepulauan Riau,BATAM/HANG NADIM,1.117,104.117,di_dalam_batas
+IDM00096091,Kepulauan Riau,KIJANG,0.923,104.532,di_dalam_batas
+IDM00096109,Riau,SULTAN SYARIF KASIM II,0.461,101.445,di_dalam_batas
+IDM00096171,Riau,JAPURA,-0.353,102.335,di_dalam_batas
+IDM00096179,Kepulauan Riau,DABO,-0.479,104.579,di_dalam_batas
+IDM00096195,Jambi,SULTAN THAHA,-1.638,103.644,di_dalam_batas
+IDM00096207,Bengkulu,KERINCI/DEPATI PARB,-2.767,101.367,di_dalam_batas
+IDM00096221,Sumatera Selatan,SULTAN MAHMUD BADARUDDIN II,-2.898,104.701,di_dalam_batas
+IDM00096237,Kepulauan Bangka Belitung,PANGKALPINANG,-2.17,106.13,di_dalam_batas
+IDM00096249,Kepulauan Bangka Belitung,H AS HANANDJOEDDIN,-2.746,107.755,di_dalam_batas
+IDM00096253,Bengkulu,FATMAWATI SOEKARNO,-3.864,102.339,di_dalam_batas
+IDM00096295,Lampung,RADIN INTEN II,-5.242,105.179,di_dalam_batas
+IDM00096509,Kalimantan Utara,JUWATA,3.327,117.566,di_dalam_batas
+IDM00096525,Kalimantan Utara,TANJUNG SELOR,2.85,117.333,di_dalam_batas
+IDM00096529,Kalimantan Timur,KALIMARU,2.155,117.432,di_dalam_batas
+IDM00096535,Kalimantan Barat,PALOH,1.767,109.3,terdekat
+IDM00096559,Kalimantan Barat,SUSILO,0.064,111.473,di_dalam_batas
+IDM00096581,Kalimantan Barat,SUPADIO,-0.151,109.404,di_dalam_batas
+IDM00096595,Kalimantan Tengah,MUARATEWE/BERINGIN,-0.95,114.9,di_dalam_batas
+IDM00096607,Kalimantan Timur,TEMINDUNG,-0.485,117.157,di_dalam_batas
+IDM00096615,Kalimantan Barat,RAHADI USMAN,-1.817,109.963,di_dalam_batas
+IDM00096633,Kalimantan Timur,SEPINGGAN,-1.268,116.894,di_dalam_batas
+IDM00096645,Kalimantan Tengah,ISKANDAR,-2.705,111.673,di_dalam_batas
+IDM00096655,Kalimantan Tengah,TJILIK RIWUT,-2.225,113.943,di_dalam_batas
+IDM00096685,Kalimantan Selatan,SYAMSUDIN NOOR,-3.442,114.763,di_dalam_batas
+IDM00096695,Kalimantan Selatan,KOTABARU/SETAGEN,-3.4,116.217,di_dalam_batas
+IDM00096737,Banten,SERANG,-6.117,106.133,di_dalam_batas
+IDM00096739,Banten,BUDIARTO,-6.293,106.57,di_dalam_batas
+IDM00096741,DKI Jakarta,JAKARTA/TANJUNG PRIOK,-6.1,106.867,terdekat
+IDM00096749,Banten,SOEKARNO HATTA INTL,-6.126,106.656,di_dalam_batas
+IDM00096751,Jawa Barat,BOGOR/CITEKO,-6.7,106.933,di_dalam_batas
+IDM00096753,Jawa Barat,BOGOR/DERMAGA,-6.5,106.75,di_dalam_batas
+IDM00096791,Jawa Barat,CIREBON/JATIWANGI,-6.75,108.267,di_dalam_batas
+IDM00096797,Jawa Tengah,TEGAL,-6.85,109.15,di_dalam_batas
+IDM00096837,Jawa Tengah,SEMARANG,-6.967,110.417,di_dalam_batas
+IDM00096839,Jawa Tengah,ACHMAD YANI,-6.973,110.375,di_dalam_batas
+IDM00096933,Jawa Timur,SURABAYA/PERAK,-7.217,112.717,di_dalam_batas
+IDM00096935,Jawa Timur,SURABAYA JUANDA,-7.38,112.787,di_dalam_batas
+IDM00096937,Jawa Timur,SURABAYA/GEDANGAN,-7.217,113.717,terdekat
+IDM00096973,Jawa Timur,KALIANGET (MADURA IS),-7.05,113.967,terdekat
+IDM00096987,Jawa Timur,BANYUWANGI,-8.217,114.383,di_dalam_batas
+IDM00097008,Sulawesi Utara,NAHA,3.683,125.528,di_dalam_batas
+IDM00097016,Sulawesi Utara,BITUNG,1.433,125.183,terdekat
+IDM00097028,Sulawesi Tengah,TOLI-TOLI/LALOS,1.017,120.8,di_dalam_batas
+IDM00097048,Gorontalo,JALALUDDIN,0.637,122.85,di_dalam_batas
+IDM00097072,Sulawesi Tengah,MUTIARA,-0.919,119.91,di_dalam_batas
+IDM00097086,Sulawesi Tengah,BUBUNG,-1.039,122.772,di_dalam_batas
+IDM00097096,Sulawesi Tengah,KASIGUNCU,-1.417,120.658,di_dalam_batas
+IDM00097120,Sulawesi Barat,MAJENE,-2.5,119.0,terdekat
+IDM00097126,Sulawesi Selatan,MASAMBA/ANDI JEMMA,-2.55,120.367,di_dalam_batas
+IDM00097180,Sulawesi Selatan,HASANUDDIN,-5.062,119.554,di_dalam_batas
+IDM00097182,Sulawesi Selatan,UJANG PANDANG/PAOTERE,-5.067,119.55,di_dalam_batas
+IDM00097192,Sulawesi Tenggara,BAU-BAU/BETO AMBIRI,-5.467,122.617,di_dalam_batas
+IDM00097230,Bali,DENPASAR NGURAH RAI,-8.749,115.167,di_dalam_batas
+IDM00097240,Nusa Tenggara Barat,MATARAM-LOMBOK INTL AIRPORT,-8.75,116.267,di_dalam_batas
+IDM00097260,Nusa Tenggara Barat,SUMBAWA BESAR,-8.489,117.412,di_dalam_batas
+IDM00097270,Nusa Tenggara Barat,MUHAMMAD SALAHUDDIN,-8.54,118.687,di_dalam_batas
+IDM00097300,Nusa Tenggara Timur,WAI OTI,-8.641,122.237,di_dalam_batas
+IDM00097310,Nusa Tenggara Timur,LARANTUKA/GEWAYENTA,-8.267,122.967,di_dalam_batas
+IDM00097320,Nusa Tenggara Timur,ALOR/MALI/KALABAHI,-8.217,124.567,di_dalam_batas
+IDM00097378,Nusa Tenggara Timur,ROTE/BAA/LEKUNIK,-10.733,123.067,di_dalam_batas
+IDM00097380,Nusa Tenggara Timur,SABU/TARDAMU,-10.5,121.833,di_dalam_batas
+IDM00097406,Maluku Utara,GALELA/GAMARMALAMU,1.817,127.833,di_dalam_batas
+IDM00097430,Maluku Utara,BABULLAH,0.831,127.381,di_dalam_batas
+IDM00097460,Maluku Utara,LABUHA/TALIABU,-1.617,124.55,terdekat
+IDM00097530,Papua Barat,RENDANI,-0.892,134.049,di_dalam_batas
+IDM00097570,Papua,SERUI/YENDOSA,-1.867,136.233,di_dalam_batas
+IDM00097580,Papua,SARMI/ORAI,-1.833,138.717,terdekat
+IDM00097600,Maluku Utara,SANANA,-2.083,126.0,terdekat
+IDM00097630,Papua Barat,FAK-FAK/TOREA,-2.883,132.25,di_dalam_batas
+IDM00097682,Papua,NABIRE,-3.368,135.496,di_dalam_batas
+IDM00097698,Papua,JAYAPURA/DOK II,-2.367,140.717,terdekat
+IDM00097700,Maluku,NAMLEA/BURU ISLAND,-3.25,127.083,di_dalam_batas
+IDM00097722,Maluku,AMAHAI,-3.35,128.883,terdekat
+IDM00097748,Maluku,GESER,-3.8,130.833,terdekat
+IDM00097760,Papua Barat,KAIMANA,-3.645,133.696,di_dalam_batas
+IDM00097780,Papua,ENAROTALI,-3.917,136.367,di_dalam_batas
+IDM00097796,Papua,KOKONAO/TIMUKA,-4.717,136.433,di_dalam_batas
+IDM00097810,Maluku,TUAL/DUMATUBUN,-5.683,132.75,terdekat
+IDM00097876,Papua,TANAH MERAH,-6.1,140.3,di_dalam_batas
