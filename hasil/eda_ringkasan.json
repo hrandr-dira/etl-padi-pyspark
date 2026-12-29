@@ -1,0 +1,117 @@
+{
+  "ukuran_raw_mb": 6518.2,
+  "jumlah_baris": 190233913,
+  "nilai_kosong": {
+    "ID": 0,
+    "DATE": 0,
+    "ELEMENT": 0,
+    "DATA_VALUE": 0,
+    "M_FLAG": 175870501,
+    "Q_FLAG": 190033417,
+    "S_FLAG": 0,
+    "OBS_TIME": 98438030,
+    "YEAR": 0
+  },
+  "indonesia_per_tahun_elemen": [
+    {
+      "YEAR": 2020,
+      "ELEMENT": "PRCP",
+      "count": 454
+    },
+    {
+      "YEAR": 2020,
+      "ELEMENT": "TAVG",
+      "count": 37373
+    },
+    {
+      "YEAR": 2020,
+      "ELEMENT": "TMAX",
+      "count": 32718
+    },
+    {
+      "YEAR": 2020,
+      "ELEMENT": "TMIN",
+      "count": 26426
+    },
+    {
+      "YEAR": 2021,
+      "ELEMENT": "PRCP",
+      "count": 538
+    },
+    {
+      "YEAR": 2021,
+      "ELEMENT": "TAVG",
+      "count": 36634
+    },
+    {
+      "YEAR": 2021,
+      "ELEMENT": "TMAX",
+      "count": 32549
+    },
+    {
+      "YEAR": 2021,
+      "ELEMENT": "TMIN",
+      "count": 26187
+    },
+    {
+      "YEAR": 2022,
+      "ELEMENT": "PRCP",
+      "count": 864
+    },
+    {
+      "YEAR": 2022,
+      "ELEMENT": "TAVG",
+      "count": 36639
+    },
+    {
+      "YEAR": 2022,
+      "ELEMENT": "TMAX",
+      "count": 33450
+    },
+    {
+      "YEAR": 2022,
+      "ELEMENT": "TMIN",
+      "count": 25969
+    },
+    {
+      "YEAR": 2023,
+      "ELEMENT": "PRCP",
+      "count": 639
+    },
+    {
+      "YEAR": 2023,
+      "ELEMENT": "TAVG",
+      "count": 36564
+    },
+    {
+      "YEAR": 2023,
+      "ELEMENT": "TMAX",
+      "count": 31669
+    },
+    {
+      "YEAR": 2023,
+      "ELEMENT": "TMIN",
+      "count": 26546
+    },
+    {
+      "YEAR": 2024,
+      "ELEMENT": "PRCP",
+      "count": 784
+    },
+    {
+      "YEAR": 2024,
+      "ELEMENT": "TAVG",
+      "count": 34590
+    },
+    {
+      "YEAR": 2024,
+      "ELEMENT": "TMAX",
+      "count": 30175
+    },
+    {
+      "YEAR": 2024,
+      "ELEMENT": "TMIN",
+      "count": 23856
+    }
+  ]
+}

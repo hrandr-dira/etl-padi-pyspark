@@ -1,0 +1,16 @@
+skenario,data,waktu_median_detik,ukuran_disk_mb,status
+"Pandas, CSV",1 tahun,15.947,1271.4,OK
+"Pandas, CSV",3 tahun,,3886.8,GAGAL: kehabisan memori
+"Pandas, CSV",5 tahun,,6518.2,GAGAL: kehabisan memori
+"PySpark, CSV",1 tahun,7.356,1271.4,OK
+"PySpark, CSV",3 tahun,20.678,3886.8,OK
+"PySpark, CSV",5 tahun,37.636,6518.2,OK
+Kueri PRCP: CSV,5 tahun,37.716,6518.2,OK
+Kueri PRCP: Parquet,5 tahun,4.452,712.8,OK
+"Parquet, partition pruning YEAR=2024",1 tahun,1.796,143.3,OK
+shuffle.partitions=8,5 tahun,4.26,712.8,OK
+shuffle.partitions=16,5 tahun,4.237,712.8,OK
+shuffle.partitions=64,5 tahun,4.251,712.8,OK
+shuffle.partitions=200,5 tahun,4.417,712.8,OK
+Tanpa cache,5 tahun,3.222,712.8,OK
+Dengan cache(),5 tahun,0.12,712.8,OK

@@ -31,7 +31,7 @@ def pandas_worker(n):
     files = file_raw()[:n]
 
     def tugas():
-        df = pd.concat(pd.read_csv(f, usecols=["ID", "ELEMENT", "DATA_VALUE"]) for f in files)
+        df = pd.concat(pd.read_csv(f, header=None, names=SKEMA.fieldNames(), usecols=["ID", "ELEMENT", "DATA_VALUE"]) for f in files)
         df[df.ID.str.startswith("ID")].groupby(["ID", "ELEMENT"]).DATA_VALUE.mean()
 
     print("WAKTU", ukur(tugas))
@@ -68,7 +68,7 @@ def main():
     spark = buat_spark("03-benchmark")
 
     def agregasi_rata(daftar):
-        (spark.read.csv(daftar, header=True, schema=SKEMA)
+        (spark.read.csv(daftar, header=False, schema=SKEMA)
          .filter(F.col("ID").startswith("ID"))
          .groupBy("ID", "ELEMENT").agg(F.avg("DATA_VALUE")).collect())
 
@@ -81,7 +81,7 @@ def main():
         return (df.filter(F.col("ID").startswith("ID")).filter(F.col("ELEMENT") == "PRCP")
                 .groupBy("ID").agg(F.avg("DATA_VALUE")))
 
-    baca_csv = lambda: spark.read.csv(files, header=True, schema=SKEMA)
+    baca_csv = lambda: spark.read.csv(files, header=False, schema=SKEMA)
     baca_parquet = lambda: spark.read.parquet(str(BRONZE))
     catat("Kueri PRCP: CSV", len(files), ukur(lambda: kueri(baca_csv()).collect()), mb_csv[len(files)])
     catat("Kueri PRCP: Parquet", len(files), ukur(lambda: kueri(baca_parquet()).collect()), ukuran_mb(BRONZE))

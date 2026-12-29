@@ -1,0 +1,5 @@
+variabel_cuaca,variabel_padi,n,r_gabungan,r_dalam_provinsi
+hujan_harian,produksi_ton,0,,
+hujan_harian,produktivitas_ku_ha,0,,
+suhu_rata,produksi_ton,161,-0.08762650463443998,-0.17393151835570864
+suhu_rata,produktivitas_ku_ha,161,-0.024228152724245604,0.029852009871942402

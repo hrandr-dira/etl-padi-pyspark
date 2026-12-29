@@ -1,0 +1,89 @@
+=== CSV ===
+== Parsed Logical Plan ==
+'Aggregate ['ID], ['ID, unresolvedalias('avg('DATA_VALUE))]
++- Filter (ELEMENT#536 = PRCP)
+   +- Filter StartsWith(ID#534, ID)
+      +- Relation [ID#534,DATE#535,ELEMENT#536,DATA_VALUE#537,M_FLAG#538,Q_FLAG#539,S_FLAG#540,OBS_TIME#541] csv
+
+== Analyzed Logical Plan ==
+ID: string, avg(DATA_VALUE): double
+Aggregate [ID#534], [ID#534, avg(DATA_VALUE#537) AS avg(DATA_VALUE)#552]
++- Filter (ELEMENT#536 = PRCP)
+   +- Filter StartsWith(ID#534, ID)
+      +- Relation [ID#534,DATE#535,ELEMENT#536,DATA_VALUE#537,M_FLAG#538,Q_FLAG#539,S_FLAG#540,OBS_TIME#541] csv
+
+== Optimized Logical Plan ==
+Aggregate [ID#534], [ID#534, avg(DATA_VALUE#537) AS avg(DATA_VALUE)#552]
++- Project [ID#534, DATA_VALUE#537]
+   +- Filter ((isnotnull(ID#534) AND isnotnull(ELEMENT#536)) AND (StartsWith(ID#534, ID) AND (ELEMENT#536 = PRCP)))
+      +- Relation [ID#534,DATE#535,ELEMENT#536,DATA_VALUE#537,M_FLAG#538,Q_FLAG#539,S_FLAG#540,OBS_TIME#541] csv
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[ID#534], functions=[avg(DATA_VALUE#537)], output=[ID#534, avg(DATA_VALUE)#552])
+   +- Exchange hashpartitioning(ID#534, 16), ENSURE_REQUIREMENTS, [plan_id=1002]
+      +- HashAggregate(keys=[ID#534], functions=[partial_avg(DATA_VALUE#537)], output=[ID#534, sum#555, count#556L])
+         +- Project [ID#534, DATA_VALUE#537]
+            +- Filter (((isnotnull(ID#534) AND isnotnull(ELEMENT#536)) AND StartsWith(ID#534, ID)) AND (ELEMENT#536 = PRCP))
+               +- FileScan csv [ID#534,ELEMENT#536,DATA_VALUE#537] Batched: false, DataFilters: [isnotnull(ID#534), isnotnull(ELEMENT#536), StartsWith(ID#534, ID), (ELEMENT#536 = PRCP)], Format: CSV, Location: InMemoryFileIndex(5 paths)[file:/mnt/d/BIG DATA HERA/etl-padi-pyspark/data/raw/2020.csv, file:/mn..., PartitionFilters: [], PushedFilters: [IsNotNull(ID), IsNotNull(ELEMENT), StringStartsWith(ID,ID), EqualTo(ELEMENT,PRCP)], ReadSchema: struct<ID:string,ELEMENT:string,DATA_VALUE:int>
+
+=== PARQUET ===
+== Parsed Logical Plan ==
+'Aggregate ['ID], ['ID, unresolvedalias('avg('DATA_VALUE))]
++- Filter (ELEMENT#559 = PRCP)
+   +- Filter StartsWith(ID#557, ID)
+      +- Relation [ID#557,DATE#558,ELEMENT#559,DATA_VALUE#560,M_FLAG#561,Q_FLAG#562,S_FLAG#563,OBS_TIME#564,YEAR#565] parquet
+
+== Analyzed Logical Plan ==
+ID: string, avg(DATA_VALUE): double
+Aggregate [ID#557], [ID#557, avg(DATA_VALUE#560) AS avg(DATA_VALUE)#577]
++- Filter (ELEMENT#559 = PRCP)
+   +- Filter StartsWith(ID#557, ID)
+      +- Relation [ID#557,DATE#558,ELEMENT#559,DATA_VALUE#560,M_FLAG#561,Q_FLAG#562,S_FLAG#563,OBS_TIME#564,YEAR#565] parquet
+
+== Optimized Logical Plan ==
+Aggregate [ID#557], [ID#557, avg(DATA_VALUE#560) AS avg(DATA_VALUE)#577]
++- Project [ID#557, DATA_VALUE#560]
+   +- Filter ((isnotnull(ID#557) AND isnotnull(ELEMENT#559)) AND (StartsWith(ID#557, ID) AND (ELEMENT#559 = PRCP)))
+      +- Relation [ID#557,DATE#558,ELEMENT#559,DATA_VALUE#560,M_FLAG#561,Q_FLAG#562,S_FLAG#563,OBS_TIME#564,YEAR#565] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[ID#557], functions=[avg(DATA_VALUE#560)], output=[ID#557, avg(DATA_VALUE)#577])
+   +- Exchange hashpartitioning(ID#557, 16), ENSURE_REQUIREMENTS, [plan_id=1021]
+      +- HashAggregate(keys=[ID#557], functions=[partial_avg(DATA_VALUE#560)], output=[ID#557, sum#580, count#581L])
+         +- Project [ID#557, DATA_VALUE#560]
+            +- Filter (((isnotnull(ID#557) AND isnotnull(ELEMENT#559)) AND StartsWith(ID#557, ID)) AND (ELEMENT#559 = PRCP))
+               +- FileScan parquet [ID#557,ELEMENT#559,DATA_VALUE#560,YEAR#565] Batched: true, DataFilters: [isnotnull(ID#557), isnotnull(ELEMENT#559), StartsWith(ID#557, ID), (ELEMENT#559 = PRCP)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/BIG DATA HERA/etl-padi-pyspark/data/bronze], PartitionFilters: [], PushedFilters: [IsNotNull(ID), IsNotNull(ELEMENT), StringStartsWith(ID,ID), EqualTo(ELEMENT,PRCP)], ReadSchema: struct<ID:string,ELEMENT:string,DATA_VALUE:int>
+
+=== PARQUET + PARTITION PRUNING ===
+== Parsed Logical Plan ==
+'Aggregate ['ID], ['ID, unresolvedalias('avg('DATA_VALUE))]
++- Filter (ELEMENT#584 = PRCP)
+   +- Filter StartsWith(ID#582, ID)
+      +- Filter (YEAR#590 = 2024)
+         +- Relation [ID#582,DATE#583,ELEMENT#584,DATA_VALUE#585,M_FLAG#586,Q_FLAG#587,S_FLAG#588,OBS_TIME#589,YEAR#590] parquet
+
+== Analyzed Logical Plan ==
+ID: string, avg(DATA_VALUE): double
+Aggregate [ID#582], [ID#582, avg(DATA_VALUE#585) AS avg(DATA_VALUE)#602]
++- Filter (ELEMENT#584 = PRCP)
+   +- Filter StartsWith(ID#582, ID)
+      +- Filter (YEAR#590 = 2024)
+         +- Relation [ID#582,DATE#583,ELEMENT#584,DATA_VALUE#585,M_FLAG#586,Q_FLAG#587,S_FLAG#588,OBS_TIME#589,YEAR#590] parquet
+
+== Optimized Logical Plan ==
+Aggregate [ID#582], [ID#582, avg(DATA_VALUE#585) AS avg(DATA_VALUE)#602]
++- Project [ID#582, DATA_VALUE#585]
+   +- Filter (((isnotnull(YEAR#590) AND isnotnull(ID#582)) AND isnotnull(ELEMENT#584)) AND ((YEAR#590 = 2024) AND (StartsWith(ID#582, ID) AND (ELEMENT#584 = PRCP))))
+      +- Relation [ID#582,DATE#583,ELEMENT#584,DATA_VALUE#585,M_FLAG#586,Q_FLAG#587,S_FLAG#588,OBS_TIME#589,YEAR#590] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[ID#582], functions=[avg(DATA_VALUE#585)], output=[ID#582, avg(DATA_VALUE)#602])
+   +- Exchange hashpartitioning(ID#582, 16), ENSURE_REQUIREMENTS, [plan_id=1040]
+      +- HashAggregate(keys=[ID#582], functions=[partial_avg(DATA_VALUE#585)], output=[ID#582, sum#605, count#606L])
+         +- Project [ID#582, DATA_VALUE#585]
+            +- Filter (((isnotnull(ID#582) AND isnotnull(ELEMENT#584)) AND StartsWith(ID#582, ID)) AND (ELEMENT#584 = PRCP))
+               +- FileScan parquet [ID#582,ELEMENT#584,DATA_VALUE#585,YEAR#590] Batched: true, DataFilters: [isnotnull(ID#582), isnotnull(ELEMENT#584), StartsWith(ID#582, ID), (ELEMENT#584 = PRCP)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/BIG DATA HERA/etl-padi-pyspark/data/bronze], PartitionFilters: [isnotnull(YEAR#590), (YEAR#590 = 2024)], PushedFilters: [IsNotNull(ID), IsNotNull(ELEMENT), StringStartsWith(ID,ID), EqualTo(ELEMENT,PRCP)], ReadSchema: struct<ID:string,ELEMENT:string,DATA_VALUE:int>
+
